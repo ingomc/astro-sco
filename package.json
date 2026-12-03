@@ -9,6 +9,7 @@
   "scripts": {
     "format": "prettier --write .",
     "dev": "astro dev",
+    "dev:secrets": "infisical run --env=dev -- astro dev",
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",

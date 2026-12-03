@@ -1,5 +1,6 @@
 ---
 import { toAbsoluteDirectusAssetUrl } from "../lib/hero-image";
+import { LOGO_NORMAL } from "../consts";
 
 const { settings } = Astro.props;
 
@@ -16,11 +17,11 @@ const telLink = phone ? `tel:${phone.replace(/[^0-9+]/g, "")}` : "#";
 
 const logoSrc = settings?.logo_normal 
   ? toAbsoluteDirectusAssetUrl(settings.logo_normal) 
-  : "/assets/logo_sco_min.png";
+  : LOGO_NORMAL;
 ---
 
 <footer id="footer" role="contentinfo">
-  <div class="bg-white mt-12 py-4">
+  <div class="bg-slate-100 mt-12 py-4">
     <div class="container mx-auto px-4 flex gap-2 justify-between items-start">
       <div class="flex-1 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
         <section class="flex gap-2">
@@ -173,7 +174,7 @@ const logoSrc = settings?.logo_normal
       <hr class="my-4 border-gray-300" />
       <div class="text-center mx-auto">
         <small class="text-neutral-600">
-          &copy; {today.getFullYear()} {siteTitle}. Alle Rechte vorbehalten.
+          &copy; {today.getFullYear()} {siteTitle.replace(/\.$/, "")}. Alle Rechte vorbehalten.
         </small>
       </div>
     </div>

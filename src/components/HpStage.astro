@@ -27,28 +27,35 @@ const optimizedBackgroundXs = await getImage({ src: images[finalImageUrl](), wid
 const optimizedBackgroundSm = await getImage({ src: images[finalImageUrl](), width: "1000", height: "528", format: "avif" });
 const optimizedBackgroundMd = await getImage({ src: images[finalImageUrl](), width: "1500", height: "792", format: "avif" });
 const optimizedBackgroundLg = await getImage({ src: images[finalImageUrl](), width: "2000", height: "1056", format: "avif" });
-const optimizedBackgroundXsSrc = `url('${ optimizedBackgroundXs.src}')`;
-const optimizedBackgroundSmSrc = `url('${ optimizedBackgroundSm.src}')`;
-const optimizedBackgroundMdSrc = `url('${ optimizedBackgroundMd.src}')`;
-const optimizedBackgroundLgSrc = `url('${ optimizedBackgroundLg.src}')`;
+const stageSrcSet = [
+    `${optimizedBackgroundXs.src} 500w`,
+    `${optimizedBackgroundSm.src} 1000w`,
+    `${optimizedBackgroundMd.src} 1500w`,
+    `${optimizedBackgroundLg.src} 2000w`,
+].join(", ");
 ---
-{/* Preload the LCP hero image with fetchpriority="high" for faster rendering */}
-<link
-    rel="preload"
-    as="image"
-    fetchpriority="high"
-    imagesrcset={`${optimizedBackgroundXs.src} 425w, ${optimizedBackgroundSm.src} 1024w, ${optimizedBackgroundMd.src} 1440w, ${optimizedBackgroundLg.src} 2000w`}
-    imagesizes="100vw"
-/>
 <div class="stage-wrapper">
     <div class="stage">
+        {/* Echtes <img> statt CSS-Hintergrund: der Browser entdeckt es sofort und lädt genau eine passende Größe (LCP). */}
+        <img
+            class="stage-image"
+            src={optimizedBackgroundSm.src}
+            srcset={stageSrcSet}
+            sizes="100vw"
+            width="2000"
+            height="1056"
+            alt=""
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+        />
         <div class="content">
             <h1 class="headline font-bold py-4 md:py-8 hyphens-auto">{finalTitle}</h1>
         </div>
     </div>
 </div>
 
-<style define:vars={{ blurredBg, optimizedBackgroundXsSrc, optimizedBackgroundSmSrc, optimizedBackgroundMdSrc, optimizedBackgroundLgSrc}}>
+<style define:vars={{ blurredBg }}>
     .stage-wrapper {
         background-repeat: no-repeat;
         background-size: cover;
@@ -70,34 +77,14 @@ const optimizedBackgroundLgSrc = `url('${ optimizedBackgroundLg.src}')`;
             min-height: min(40vw, 50vh);
         }
     }
-    .stage::before {
-        content:"";
-        display:block;
-        z-index:1;
-        bottom:0;
-        left:0;
-        right:0;
-        height:100%;
-        background-repeat: no-repeat;
-        background-size: cover;
-        background-position: 50% 50%;
+    .stage-image {
         position: absolute;
-        background-image: var(--optimizedBackgroundSmSrc);
-    }
-    @media (max-width:425px) {
-        .stage::before {
-            background-image: var(--optimizedBackgroundXsSrc);
-        }
-    }
-    @media (min-width:1024px) {
-        .stage::before {
-        background-image: var(--optimizedBackgroundMdSrc);
-    }
-    }
-    @media (min-width:1440px) {
-        .stage::before {
-        background-image: var(--optimizedBackgroundLgSrc);
-    }
+        inset: 0;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 50%;
     }
     .stage::after {
         content:"";

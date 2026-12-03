@@ -6,11 +6,12 @@ for (let i = 0; i < particleCount; i++) {
 }
 ---
 
-<div class="snowwrapper"set:html={rawHTMLString}>
+<div class="snowwrapper" aria-hidden="true" set:html={rawHTMLString}>
 </div>
 
 <style is:global>
     .snowwrapper {
+      pointer-events: none;
       position: fixed;
       top: 0;
       left: 0;
@@ -138,6 +139,13 @@ for (let i = 0; i < particleCount; i++) {
       animation-delay: 12s;
     }
   
+    /* Kein Schneefall für Leute, die im System "Bewegung reduzieren" eingestellt haben. */
+    @media (prefers-reduced-motion: reduce) {
+      .snowwrapper {
+        display: none;
+      }
+    }
+
     @keyframes anim {
       from {
         transform: translate3d(0, 1vh, 300px);

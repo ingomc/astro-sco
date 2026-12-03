@@ -66,13 +66,8 @@ const siteOrigin = `https://${siteHost}`;
 <meta property="twitter:image" content={new URL(image, Astro.url)} />
 <meta property="twitter:image:alt" content={imageAlt} />
 
-<!-- Performance & Accessibility -->
-<link
-  rel="preload"
-  href="/assets/logo_sco_min.png"
-  as="image"
-  fetchpriority="high"
-/>
+{/* Kein Preload fürs Logo: Es steht früh im HTML und würde mit fetchpriority="high"
+    nur dem Bühnenbild (LCP) Bandbreite wegnehmen. */}
 
 
 <!-- Apple Touch Icons -->
