@@ -21,9 +21,16 @@ export default defineConfig({
     domains: ["cms.dart.ingomc.de", ...extraImageDomains],
   },
   integrations: [mdx(), sitemap(), tailwind()],
+  build: {
+    // Das CSS ist klein (~18 KB brotli) – inline im HTML spart mobil den
+    // render-blockierenden Extra-Request (~120–150 ms bis zum ersten Inhalt).
+    inlineStylesheets: "always",
+  },
   output: "static",
   adapter: vercel({
     webAnalytics: { enabled: true },
-    speedInsights: { enabled: true },
+    // Speed Insights wird über <SpeedInsights /> in src/layouts/App.astro eingebunden.
+    // Die Adapter-Option zusätzlich zu aktivieren lädt ein zweites Skript, das auf jeder
+    // Seite "[Speed Insights] VERCEL_ANALYTICS_ID not found" in die Konsole schreibt.
   }),
 });

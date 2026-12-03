@@ -44,7 +44,13 @@ const { small = false, header = false } = Astro.props;
   }
 
   <div class="next-match-content" aria-live="polite">
-    <div class="loading-state py-4 text-center text-slate-500">
+    <div
+      class:list={[
+        "loading-state text-center text-slate-500",
+        // Kompakte Variante: gleiche Höhe wie .match-info (min-h-10), damit nach dem Laden nichts springt.
+        small ? "flex min-h-10 items-center justify-center py-1.5" : "py-4",
+      ]}
+    >
       {
         small ? (
           <span class="animate-pulse text-xs">...</span>

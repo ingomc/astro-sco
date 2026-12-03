@@ -1,5 +1,6 @@
 ---
 import { toAbsoluteDirectusAssetUrl } from "../lib/hero-image";
+import { LOGO_NORMAL } from "../consts";
 
 const { settings } = Astro.props;
 
@@ -16,7 +17,7 @@ const telLink = phone ? `tel:${phone.replace(/[^0-9+]/g, "")}` : "#";
 
 const logoSrc = settings?.logo_normal 
   ? toAbsoluteDirectusAssetUrl(settings.logo_normal) 
-  : "/assets/logo_sco_min.png";
+  : LOGO_NORMAL;
 ---
 
 <footer id="footer" role="contentinfo">

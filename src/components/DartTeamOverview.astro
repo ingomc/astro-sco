@@ -62,10 +62,11 @@ import { DART_SOURCE_URL, DART_TABLE_SOURCE_URL } from "../lib/darts";
   </section>
 
   <div class="container mx-auto px-4 py-8 md:py-12">
+    {/* Platzhalter mindestens bildschirmhoch: sonst ist der Footer kurz sichtbar und wird
+        beim Nachladen der Daten nach unten geschoben (Layout-Shift, CLS). */}
+    <div class="min-h-svh" data-dart-state="loading" role="status">
     <div
       class="rounded-xl border border-slate-200 bg-white p-8 text-center text-slate-600 shadow-sm"
-      data-dart-state="loading"
-      role="status"
     >
       <svg
         class="mx-auto mb-3 h-6 w-6 animate-spin"
@@ -88,6 +89,7 @@ import { DART_SOURCE_URL, DART_TABLE_SOURCE_URL } from "../lib/darts";
         ></path>
       </svg>
       Aktuelle Mannschaftsdaten werden geladen …
+    </div>
     </div>
 
     <div

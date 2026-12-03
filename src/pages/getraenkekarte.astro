@@ -3,6 +3,17 @@ import App from "../layouts/App.astro";
 import HpCard from "../components/HpCard.astro";
 import HpStage from "../components/HpStage.astro";
 import { getDrinksMenu } from "../lib/content-source";
+import { getImage } from "astro:assets";
+import clubLogo from "../media/logo_sco.png";
+import dartsLogo from "../media/sco-fuelltreffer.png";
+
+// Optimierte Logos statt der unkomprimierten PNGs aus /public (vorher ~250 KB).
+// Bildschirm: Logo wird max. 3.25rem (52px) groß angezeigt -> 3x für Retina.
+const brandLogo = await getImage({ src: clubLogo, width: 160, format: "avif" });
+// Druck: 27mm breit -> ~320px bei 300 dpi. WebP, weil Druckvorschauen das zuverlässig rendern.
+// Die Druck-Bilder bleiben "eager", damit sie beim Drucken sicher geladen sind.
+const printClubLogo = await getImage({ src: clubLogo, width: 360, format: "webp" });
+const printDartsLogo = await getImage({ src: dartsLogo, width: 360, format: "webp" });
 
 const title = "Getränkekarte - SCO-OGV Oberfüllbach";
 const description = "Aktuelle Getränkekarte im Sportheim des SCO-OGV Oberfüllbach.";
@@ -49,7 +60,9 @@ const isPrintSectionRow = (row: PrintMenuRow): row is { section: string } => "se
         <div class="menu-header">
           <div class="brand-lockup">
             <img
-              src="/assets/logo_sco.png"
+              src={brandLogo.src}
+              width={brandLogo.attributes.width}
+              height={brandLogo.attributes.height}
               alt="SCO-OGV Oberfüllbach Logo"
               class="brand-logo"
               loading="eager"
@@ -170,7 +183,14 @@ const isPrintSectionRow = (row: PrintMenuRow): row is { section: string } => "se
 
     <article class="print-menu" hidden aria-label="Getränkekarte Druckansicht">
       <header class="print-menu-head">
-        <img src="/assets/logo_sco.png" alt="SCO-OGV Oberfüllbach Logo" class="print-logo-left" />
+        <img
+          src={printClubLogo.src}
+          width={printClubLogo.attributes.width}
+          height={printClubLogo.attributes.height}
+          alt="SCO-OGV Oberfüllbach Logo"
+          class="print-logo-left"
+          decoding="async"
+        />
 
         <div class="print-title-wrap">
           <p class="print-kicker">Sportheim SCO-OGV Oberfüllbach</p>
@@ -189,7 +209,9 @@ const isPrintSectionRow = (row: PrintMenuRow): row is { section: string } => "se
         </div>
 
         <img
-          src="/sco-fuelltreffer.png"
+          src={printDartsLogo.src}
+          width={printDartsLogo.attributes.width}
+          height={printDartsLogo.attributes.height}
           alt="SCO Fulltreffer Darts Logo"
           class="print-logo-right"
           loading="eager"
