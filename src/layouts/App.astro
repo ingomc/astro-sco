@@ -52,7 +52,9 @@ const siteHost =
     <div class="app">
       {settings.use_winter_mode && <Snow />}
       <div class="xl:hidden bg-neutral-100 border-b border-neutral-200">
-        <NextMatch small={true} />
+        <div class="container mx-auto px-4">
+          <NextMatch small={true} />
+        </div>
       </div>
       <Header title={settings.site_title} settings={settings} />
       <main id="main-content" role="main" tabindex="-1">

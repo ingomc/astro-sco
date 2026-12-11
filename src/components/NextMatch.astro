@@ -9,7 +9,7 @@ const { small = false, header = false } = Astro.props;
 ---
 
 <div
-  class={`next-match-container group relative ${small ? `block w-full ${header ? "rounded-full transition-colors duration-200 hover:bg-slate-100" : ""}` : "bg-white rounded-lg px-4 py-3 border border-slate-300"}`}
+  class={`next-match-container group relative ${small ? `block w-full ${header ? "rounded-full border border-slate-200 bg-slate-50 transition-colors duration-200 hover:border-slate-300 hover:bg-slate-100" : ""}` : "bg-white rounded-lg px-4 py-3 border border-slate-300"}`}
   data-small={small ? "true" : "false"}
   data-header={header ? "true" : "false"}
 >
@@ -88,13 +88,13 @@ const { small = false, header = false } = Astro.props;
           <div
             class:list={[
               "flex min-h-10 w-full items-center py-1.5",
-              header ? "justify-start px-3 pr-11" : "justify-center px-11",
+              header ? "justify-start px-3 pr-11" : "justify-start pr-11",
             ]}
           >
             <div
               class:list={[
-                "flex min-w-0 items-center text-slate-700",
-                header ? "gap-2" : "gap-1.5",
+                "flex min-w-0 flex-1 items-center text-slate-700",
+                header ? "gap-2" : "gap-2.5",
               ]}
             >
               <span
@@ -105,10 +105,15 @@ const { small = false, header = false } = Astro.props;
                     : "px-1.5 text-[9px] tracking-wide",
                 ]}
               />
-              <div class="flex min-w-0 items-center gap-1.5 leading-tight">
-                <span class="shrink-0 font-bold date-short text-xs" />
-                <span class="text-slate-600 text-xs">vs</span>
-                <span class="opponent-team max-w-[7rem] truncate text-xs font-semibold 2xl:max-w-[11rem]" />
+              <div class="flex min-w-0 flex-1 items-center gap-1.5 leading-tight">
+                <span class="shrink-0 font-bold date-short text-xs sm:text-sm" />
+                <span class="shrink-0 text-slate-500 text-xs">vs</span>
+                <span
+                  class:list={[
+                    "opponent-team truncate text-xs font-semibold sm:text-sm",
+                    header ? "max-w-[9rem] 2xl:max-w-[14rem]" : "min-w-0",
+                  ]}
+                />
               </div>
             </div>
           </div>
@@ -150,7 +155,7 @@ const { small = false, header = false } = Astro.props;
   {
     small && (
       <span
-        class="pointer-events-none absolute right-2 top-1/2 z-20 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-red-700 text-white shadow-sm transition-colors group-hover:bg-red-800 peer-focus-visible:ring-2 peer-focus-visible:ring-red-700 peer-focus-visible:ring-offset-2"
+        class:list={["pointer-events-none absolute top-1/2 z-20 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-red-700 text-white shadow-sm transition-colors group-hover:bg-red-800 peer-focus-visible:ring-2 peer-focus-visible:ring-red-700 peer-focus-visible:ring-offset-2", header ? "right-2" : "right-0"]}
         aria-hidden="true"
       >
         <svg
