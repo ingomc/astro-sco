@@ -1,6 +1,15 @@
 ---
 import App from "../../layouts/App.astro";
 import HpStage from "../../components/HpStage.astro";
+import Button from "../../components/Button.astro";
+import { getVenueDetails } from "../../lib/venue-details";
+import { getSiteSettings } from "../../lib/content-source";
+
+const venue = getVenueDetails(await getSiteSettings());
+const subject = "Anmeldung: Offenes Dart-Training";
+const body =
+  "Hallo,\n\nich möchte am offenen Dart-Training teilnehmen.\n\nName:\nTermin (Sonntag):\nAnzahl Personen:\n\nVielen Dank!";
+const signupEmailUrl = `${venue.emailUrl}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 ---
 
 <App
@@ -23,8 +32,26 @@ import HpStage from "../../components/HpStage.astro";
       </p>
       <p>
         Eigene Pfeile brauchst du nicht: Leihpfeile stehen bereit, du kannst sie
-        kostenlos ausprobieren. Eine Anmeldung ist nicht nötig, einfach vorbeikommen.
+        kostenlos ausprobieren.
       </p>
+      <p>
+        <strong class="text-slate-950">Bitte melde dich vorher kurz an</strong> –
+        per E-Mail an
+        <a
+          class="font-semibold text-red-800 underline underline-offset-4"
+          href={venue.emailUrl}>{venue.email}</a
+        >
+        oder telefonisch unter
+        <a
+          class="font-semibold text-red-800 underline underline-offset-4"
+          href={venue.telUrl}>{venue.phone}</a
+        >.
+      </p>
+      <div>
+        <Button variant="primary" href={signupEmailUrl}>
+          Per E-Mail anmelden
+        </Button>
+      </div>
     </section>
 
     <p class="text-slate-700">
