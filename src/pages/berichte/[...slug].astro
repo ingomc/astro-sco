@@ -5,7 +5,7 @@ import EventPost from '../../layouts/EventPost.astro';
 
 export async function getStaticPaths() {
 	const allBerichte = await getContentCollection('berichte');
-	const allVeranstaltungen = (await getContentCollection('veranstaltungen')).filter((ev) => ev.data.pubDate <= new Date());
+	const allVeranstaltungen = (await getContentCollection('veranstaltungen')).filter((ev) => ev.data.pubDate <= new Date() && !ev.data.hidden);
 
 	return allBerichte.map((event) => {
 		const tags = event.data.tags ?? [];
