@@ -6,6 +6,16 @@ import { getVenueDetails } from "../../lib/venue-details";
 import { getSiteSettings } from "../../lib/content-source";
 
 const venue = getVenueDetails(await getSiteSettings());
+// Ansprechpartner für die Anmeldung per WhatsApp (Nummer steht auch beim Fischessen).
+const contact = {
+  name: "Dominik Hohnhaus",
+  firstName: "Dominik",
+  phone: "0177 7142735",
+};
+const whatsAppNumber = "491777142735";
+const whatsAppText =
+  "Hallo Dominik, ich möchte am offenen Dart-Training teilnehmen.\n\nName:\nTermin (Sonntag):\nAnzahl Personen:";
+const whatsAppUrl = `https://wa.me/${whatsAppNumber}?text=${encodeURIComponent(whatsAppText)}`;
 const subject = "Anmeldung: Offenes Dart-Training";
 const body =
   "Hallo,\n\nich möchte am offenen Dart-Training teilnehmen.\n\nName:\nTermin (Sonntag):\nAnzahl Personen:\n\nVielen Dank!";
@@ -35,21 +45,25 @@ const signupEmailUrl = `${venue.emailUrl}?subject=${encodeURIComponent(subject)}
         kostenlos ausprobieren.
       </p>
       <p>
-        <strong class="text-slate-950">Bitte melde dich vorher kurz an</strong> –
-        per E-Mail an
+        <strong class="text-slate-950">Bitte melde dich vorher an.</strong> Es ist
+        nicht immer sicher, wann und wo wir trainieren – mit deiner Anmeldung wissen
+        wir, dass du kommst, und können dir Bescheid geben, falls etwas ausfällt oder
+        verlegt wird.
+      </p>
+      <p>
+        Anmelden kannst du dich per E-Mail an
         <a
           class="font-semibold text-red-800 underline underline-offset-4"
           href={venue.emailUrl}>{venue.email}</a
         >
-        oder telefonisch unter
-        <a
-          class="font-semibold text-red-800 underline underline-offset-4"
-          href={venue.telUrl}>{venue.phone}</a
-        >.
+        oder per WhatsApp an {contact.name} ({contact.phone}).
       </p>
-      <div>
+      <div class="flex flex-wrap gap-3">
         <Button variant="primary" href={signupEmailUrl}>
           Per E-Mail anmelden
+        </Button>
+        <Button variant="secondary" href={whatsAppUrl}>
+          Per WhatsApp anmelden
         </Button>
       </div>
     </section>
