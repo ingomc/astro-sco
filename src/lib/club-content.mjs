@@ -20,7 +20,7 @@ export function prepareClubBody(collection, slug, body) {
       )
       .replace(
         /^Feiern Sie Ihre besonderen Anlässe im gemütlichen Ambiente[^\r\n]+/m,
-        "Für private Feiern können Sie unser Sportheim anfragen. Alle Details und Termine klären die Vorstände mit Ihnen persönlich. [Mehr zu Feiern und Räumen](/sportheim/feiern).",
+        "Für private Feiern kannst du unser Sportheim anfragen. Alle Details und Termine klären die Vorstände persönlich mit dir. [Mehr zu Feiern und Räumen](/sportheim/feiern).",
       );
   }
   if (collection === "sportheim" && slug === "inhalt") {
