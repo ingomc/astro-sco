@@ -1,0 +1,39 @@
+---
+import App from "../../layouts/App.astro";
+import HpStage from "../../components/HpStage.astro";
+---
+
+<App
+  title="Offenes Dart-Training - SCO & OGV Oberfüllbach"
+  description="Offenes Steel-Darts-Training für alle am Sonntag ab 18 Uhr im Sportheim Oberfüllbach"
+>
+  <HpStage
+    image="/src/media/buehne-sportheim.jpg"
+    title="Offenes Dart-Training"
+  />
+  <div class="container mx-auto grid max-w-4xl gap-8 px-4 py-10">
+    <section class="grid gap-4 text-slate-700" aria-labelledby="training-info">
+      <h2 id="training-info" class="text-2xl font-bold text-slate-950">
+        Offenes Training für alle
+      </h2>
+      <p>
+        Jeden Sonntag ab 18:00 Uhr spielen wir im Sportheim Steel-Darts auf fünf
+        Boards. Das Training ist kostenlos, Gäste sind herzlich willkommen –
+        unabhängig von der Spielerfahrung.
+      </p>
+      <p>
+        Eigene Pfeile brauchst du nicht: Leihpfeile stehen bereit, du kannst sie
+        kostenlos ausprobieren. Eine Anmeldung ist nicht nötig, einfach vorbeikommen.
+      </p>
+    </section>
+
+    <p class="text-slate-700">
+      Sie interessieren sich auch für die Mannschaft?
+      <a
+        href="/darts"
+        class="font-semibold text-red-800 underline underline-offset-4"
+        >Liga, Spielplan und Ergebnisse ansehen</a
+      >.
+    </p>
+  </div>
+</App>

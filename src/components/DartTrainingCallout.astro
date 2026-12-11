@@ -1,0 +1,61 @@
+---
+import Button from "./Button.astro";
+type Props = {
+  compact?: boolean;
+  compactTitle?: string;
+  compactText?: string;
+};
+
+const {
+  compact = false,
+  compactTitle = "Dart am Sonntag",
+  compactText = "Ab 18:00 Uhr im Sportheim. Kostenlos, Leihpfeile vorhanden.",
+} = Astro.props;
+---
+
+<section
+  class="not-prose rounded-2xl border border-red-200 bg-red-50 p-5 shadow-sm md:p-6"
+  data-dart-training-callout
+  data-compact={compact ? "true" : "false"}
+  aria-labelledby="dart-training-callout-title"
+>
+  <div
+    class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"
+  >
+    <div class="max-w-2xl">
+      {
+        !compact && (
+          <p class="text-sm font-bold uppercase tracking-wide text-red-700">
+            Gäste willkommen
+          </p>
+        )
+      }
+      <h2
+        id="dart-training-callout-title"
+        class="mt-1 text-2xl font-bold text-slate-950"
+      >
+        {compact ? compactTitle : "Offenes Sonntagstraining"}
+      </h2>
+      {
+        compact ? (
+          <p class="mt-2 text-slate-700">{compactText}</p>
+        ) : (
+          <>
+            <p class="mt-2 text-slate-700">
+              Jeden Sonntag ab 18:00 Uhr im Sportheim Oberfüllbach. Ob
+              Einsteiger oder erfahrener Spieler: Komm vorbei und spiel mit.
+            </p>
+            <p class="mt-2 text-slate-700">
+              Wir haben fünf Dartscheiben. Eigene Pfeile brauchst du nicht: Du
+              kannst beim offenen Training kostenlos welche ausleihen und unsere
+              Darts ausprobieren.
+            </p>
+          </>
+        )
+      }
+    </div>
+    <Button variant="primary" href="/darts/training" data-dart-training-link>
+      Infos zum offenen Training
+    </Button>
+  </div>
+</section>
